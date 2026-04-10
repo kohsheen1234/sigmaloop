@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-loop"
+version = "0.1.0"
+description = "Self-improving agent loop: autonomously optimises an agent against a live benchmark through continuous iteration and gated evaluation"
+requires-python = ">=3.12"
+dependencies = [
+    "openai",
+    "pyyaml",
+    "python-dotenv",
+    "tau2",
+]
+
+[tool.uv.sources]
+tau2 = { git = "https://github.com/sierra-research/tau2-bench.git", rev = "73dc24445d28762075e69465d966aee4a9dcbfcb" }

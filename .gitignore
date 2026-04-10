@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+.DS_Store
+*.log
+
+# agent working directory (runtime state, not committed between sessions)
+workspace/
+
+# tau2 benchmark data (downloaded by prepare.py)
+data/
+
+# local experiment config (copy from experiment_config.yaml.template)
+experiment_config.yaml

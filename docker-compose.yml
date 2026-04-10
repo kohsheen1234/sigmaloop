@@ -1,0 +1,20 @@
+services:
+  sigmaloop:
+    build: .
+    env_file: .env
+    environment:
+      - AGENT_MODEL=${AGENT_MODEL:-gpt-4o}
+      - BENCH_DATA_DIR=/bench_data
+    volumes:
+      # Mount all editable files so changes take effect without rebuilding
+      - ./agent:/app/agent
+      - ./workspace:/app/workspace
+      - ./experiment_config.yaml:/app/experiment_config.yaml
+      - ./benchmark.py:/app/benchmark.py
+      - ./gating.py:/app/gating.py
+      - ./prepare.py:/app/prepare.py
+      - ./record.py:/app/record.py
+      # Mount benchmark data directory (set BENCH_DATA_DIR in .env)
+      - ${BENCH_DATA_DIR:-/tmp}:/bench_data
+    stdin_open: true
+    tty: true
